@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Primary SEO Meta Tags -->
+<title>Transformer Fault Current & Protection Calculator | Free Online Tool — SparkyCalc</title>
+<meta name="description" content="Free online transformer fault current and protection calculator. Calculate 3-phase, SLG, L-L and DLG fault currents, primary and secondary currents, CT ratios, fuse sizing, cable voltage drop, transformer losses, efficiency, per-unit impedance, tap changer output, parallel load sharing and K-factor. Based on IEC 60076 and AS/NZS 3008 standards.">
+<meta name="keywords" content="transformer fault current calculator, transformer protection calculator, short circuit current calculator, transformer impedance calculator, per unit system calculator, CT ratio calculator, cable sizing calculator, voltage drop calculator, transformer losses calculator, transformer efficiency, K-factor calculator, tap changer calculator, parallel transformer load sharing, electrical engineering calculator, IEC 60076, AS/NZS 3008, fuse sizing, inrush current, fault MVA, 3-phase fault current, single line to ground fault, sparkycalc">
+<meta name="author" content="SparkyCalc">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#1e2738">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="https://sparkycalc.com/transformer-fault-current-calculator">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Transformer Fault Current & Protection Calculator — Free Online Tool | SparkyCalc">
+<meta property="og:description" content="Free online transformer fault current and protection calculator. Calculate fault currents, CT ratios, fuse sizing, cable voltage drop, losses, efficiency, per-unit impedance and more. Built for electrical engineers.">
+<meta property="og:url" content="https://sparkycalc.com/transformer-fault-current-calculator">
+<meta property="og:site_name" content="SparkyCalc">
+<meta property="og:locale" content="en_US">
+<!-- Uncomment and update when you have an OG image:
+<meta property="og:image" content="https://sparkycalc.com/images/transformer-fault-current-calculator-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SparkyCalc Transformer Fault Current and Protection Calculator interface">
+-->
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Transformer Fault Current & Protection Calculator | SparkyCalc">
+<meta name="twitter:description" content="Calculate transformer fault currents, CT ratios, fuse sizing, cable voltage drop, losses, per-unit impedance and more. Free online tool from SparkyCalc.">
+<!-- <meta name="twitter:image" content="https://sparkycalc.com/images/transformer-fault-current-calculator-og.png"> -->
+
+<!-- JSON-LD: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Transformer Fault Current & Protection Calculator",
+  "description": "Free online transformer fault current and protection calculator from SparkyCalc. Calculate fault currents, primary/secondary currents, CT ratios, fuse sizing, cable voltage drop, transformer losses, efficiency, per-unit impedance conversion, tap changer voltage, parallel load sharing, and K-factor for harmonic loads.",
+  "url": "https://sparkycalc.com/transformer-fault-current-calculator",
+  "applicationCategory": "Engineering",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "3-phase and single-phase transformer current calculations",
+    "Fault current analysis: 3-phase symmetrical, SLG, L-L, DLG",
+    "Peak asymmetric fault current and I-squared-t calculation",
+    "CT ratio selection and fuse sizing (HV and LV)",
+    "Cable ampacity derating and voltage drop calculation",
+    "Transformer copper and iron loss analysis",
+    "Efficiency vs loading curve visualisation",
+    "Voltage regulation estimation",
+    "Per-unit impedance base conversion",
+    "Tap changer voltage output modelling",
+    "Parallel transformer load sharing analysis",
+    "K-factor calculation for non-linear harmonic loads"
+  ],
+  "isAccessibleForFree": true,
+  "browserRequirements": "Requires JavaScript"
+}
+</script>
+
+<!-- JSON-LD: FAQPage (rich snippets in search results) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate transformer fault current?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Transformer fault current is calculated using: I_fault = I_full_load / (Z% / 100), where I_full_load = kVA x 1000 / (sqrt3 x V_secondary) for 3-phase. For example, a 500 kVA transformer at 415 V with 5% impedance has a full-load current of approximately 695 A and a prospective 3-phase fault current of approximately 13,900 A."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the per-unit system for transformers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The per-unit system normalises electrical quantities to a common base, simplifying fault calculations across voltage levels. Impedance is converted using Z_pu(new) = Z_pu(old) x (S_base_new / S_base_old) x (V_base_old / V_base_new) squared."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you size a CT for transformer protection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Calculate the full-load current and apply a 1.2x safety factor, then round up to the nearest standard CT ratio such as 100/5, 200/5, 400/5, 600/5, 800/5, or 1000/5. For a 500 kVA transformer at 415 V, a 1000/5 CT ratio is appropriate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the K-factor for transformers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The K-factor quantifies additional heating from harmonic currents. It is calculated as K = sum of (n squared times In squared) divided by sum of (In squared). K-4, K-13 and K-20 rated transformers handle increasing harmonic levels from non-linear loads like VFDs and UPS systems."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate transformer voltage drop on cables?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Voltage drop is calculated using Vd = mV/A/m x I x L / 1000, where mV/A/m is the millivolt drop per amp per metre for the cable size, I is the load current in amps, and L is the one-way cable length in metres. AS/NZS 3008 typically limits voltage drop to 5% of the supply voltage."
+      }
+    }
+  ]
+}
+</script>
+
+<!-- JSON-LD: BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sparkycalc.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://sparkycalc.com/calculators/" },
+    { "@type": "ListItem", "position": 3, "name": "Transformer Fault Current & Protection Calculator", "item": "https://sparkycalc.com/transformer-fault-current-calculator" }
+  ]
+}
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg1); }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+
+:root {
+  --bg1: #1e2738;
+  --bg2: #28334e;
+  --bg3: #323f60;
+  --bg4: #3c4b70;
+  --amber: #e8a838;
+  --amber-light: #f0c060;
+  --amber-dim: rgba(232,168,56,0.18);
+  --amber-glow: rgba(232,168,56,0.10);
+  --text-primary: #ffffff;
+  --text-secondary: #cdd5e8;
+  --text-muted: #adb8cf;
+  --info: #4a9eff;
+  --info-dim: rgba(74,158,255,0.12);
+  --success: #3ecf8e;
+  --success-dim: rgba(62,207,142,0.12);
+  --danger: #f06060;
+  --danger-dim: rgba(240,96,96,0.12);
+  --warn: #f0a030;
+  --warn-dim: rgba(240,160,48,0.12);
+  --border: rgba(255,255,255,0.09);
+  --border-hover: rgba(255,255,255,0.15);
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+html { font-size: 16px; }
+
+body {
+  min-height: 100vh;
+  background: var(--bg1);
+  font-family: 'Lora', serif;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ─── Header ─── */
+.header {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 24px;
+}
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.header h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header .subtitle {
+  font-family: 'Lora', serif;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.version-badge {
+  background: var(--bg3);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.version-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  display: inline-block;
+}
+.version-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ─── Tab Bar ─── */
+.tab-bar {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.tab-bar-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  gap: 2px;
+  padding: 0 24px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tab-btn {
+  padding: 14px 18px;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  border-bottom: 2.5px solid transparent;
+  color: var(--text-muted);
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--text-secondary); background: rgba(255,255,255,0.03); }
+.tab-btn.active {
+  background: var(--amber-dim);
+  border-bottom-color: var(--amber);
+  color: var(--amber);
+}
+
+/* ─── Content ─── */
+.content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 24px 80px;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: flex; flex-direction: column; gap: 22px; }
+
+/* ─── Section Description ─── */
+.section-desc {
+  font-family: 'Lora', serif;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  padding: 0 2px;
+}
+
+/* ─── Section Divider ─── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0;
+}
+.section-divider .line { flex: 1; height: 1px; background: var(--border); }
+.section-divider .label {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+/* ─── Cards ─── */
+.card {
+  background: var(--bg2);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.card + .card { margin-top: 4px; }
+.card-header {
+  background: var(--bg3);
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.card-header h3 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+.card-body { padding: 22px; }
+
+/* ─── Grids ─── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.results-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+@media (max-width: 640px) {
+  .grid-2, .grid-3, .results-grid, .results-grid-3 { grid-template-columns: 1fr; }
+  .tab-btn { padding: 12px 12px; font-size: 0.78rem; gap: 5px; }
+  .header h1 { font-size: 1.25rem; }
+}
+
+/* ─── Form Fields ─── */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-label {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.input-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--bg3);
+  border: 1.5px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-wrap:hover { border-color: rgba(255,255,255,0.18); }
+.input-wrap:focus-within {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px var(--amber-glow), 0 0 12px var(--amber-glow);
+}
+.input-wrap input,
+.input-wrap select {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 12px 14px;
+  width: 100%;
+  min-height: 46px;
+}
+.input-wrap select {
+  font-family: 'Syne', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23adb8cf' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+.input-wrap select option { background: var(--bg3); color: var(--text-primary); }
+.input-unit {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--amber);
+  padding: 0 14px 0 0;
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: none;
+}
+.field-hint {
+  font-family: 'Lora', serif;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ─── Result Cards ─── */
+.result-card {
+  background: var(--bg3);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  border-left: 3.5px solid var(--amber);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.result-card .result-top { display: flex; align-items: baseline; gap: 8px; }
+.result-card .result-dot { font-family: 'DM Mono', monospace; font-size: 0.7rem; font-weight: 500; }
+.result-card .result-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.result-card .result-unit {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--amber);
+  font-weight: 600;
+}
+.result-card .result-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.result-card .result-expr {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ─── Step Rows ─── */
+.step-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.step-row:last-child { border-bottom: none; }
+.step-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.step-symbol { font-family: 'DM Mono', monospace; font-size: 0.9rem; color: var(--amber); font-weight: 600; }
+.step-value { font-family: 'DM Mono', monospace; font-size: 1.1rem; font-weight: 600; color: var(--text-primary); }
+.step-expr {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding-left: 22px;
+  word-break: break-all;
+}
+
+/* ─── Alerts ─── */
+.alert {
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  font-family: 'Lora', serif;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  border: 1px solid;
+}
+.alert-info { background: var(--info-dim); border-color: rgba(74,158,255,0.22); color: var(--info); }
+.alert-success { background: var(--success-dim); border-color: rgba(62,207,142,0.22); color: var(--success); }
+.alert-danger { background: var(--danger-dim); border-color: rgba(240,96,96,0.22); color: var(--danger); }
+.alert-warn { background: var(--warn-dim); border-color: rgba(240,160,48,0.22); color: var(--warn); }
+
+/* ─── Segmented Control ─── */
+.seg-control {
+  display: flex;
+  gap: 4px;
+  background: var(--bg3);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+.seg-btn {
+  flex: 1;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  transition: all 0.2s;
+}
+.seg-btn:hover { color: var(--text-secondary); }
+.seg-btn.active { background: var(--amber-dim); color: var(--amber); }
+
+/* ─── Chart ─── */
+.chart-wrap { display: flex; flex-direction: column; gap: 6px; }
+.chart-bars { display: flex; align-items: flex-end; gap: 2px; height: 140px; padding: 0 4px; }
+.chart-bar {
+  flex: 1;
+  min-height: 2px;
+  border-radius: 2px 2px 0 0;
+  transition: height 0.3s;
+  cursor: crosshair;
+}
+.chart-labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ─── Slider ─── */
+input[type="range"] {
+  width: 100%;
+  margin-top: 10px;
+  accent-color: var(--amber);
+  height: 6px;
+}
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ─── Footer ─── */
+.footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 20px 24px;
+  text-align: center;
+}
+.footer p {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ─── Extras sub ─── */
+.extras-sub { display: flex; flex-direction: column; gap: 22px; }
+.extras-sub[style*="display:none"], .extras-sub[style*="display: none"] { display: none !important; }
+
+/* ─── Screen reader only (SEO + accessibility) ─── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" role="banner">
+  <div class="header-inner">
+    <div>
+      <h1>Transformer Fault Current & Protection Calculator</h1>
+      <p class="subtitle">Fault analysis, protection sizing, losses, per-unit & engineering calculations</p>
+    </div>
+    <div class="version-badge">
+      <span class="version-dot" aria-hidden="true"></span>
+      <span class="version-text">v3.0</span>
+    </div>
+  </div>
+</header>
+
+<!-- TAB BAR -->
+<nav class="tab-bar" role="navigation" aria-label="Calculator sections">
+  <div class="tab-bar-inner" id="tabBar" role="tablist">
+    <button class="tab-btn active" data-tab="basic" role="tab" aria-selected="true" aria-controls="panel-basic">Basic</button>
+    <button class="tab-btn" data-tab="fault" role="tab" aria-selected="false" aria-controls="panel-fault">Fault Analysis</button>
+    <button class="tab-btn" data-tab="protection" role="tab" aria-selected="false" aria-controls="panel-protection">Protection</button>
+    <button class="tab-btn" data-tab="losses" role="tab" aria-selected="false" aria-controls="panel-losses">Losses</button>
+    <button class="tab-btn" data-tab="perunit" role="tab" aria-selected="false" aria-controls="panel-perunit">Per-Unit</button>
+    <button class="tab-btn" data-tab="extras" role="tab" aria-selected="false" aria-controls="panel-extras">Extras</button>
+  </div>
+</nav>
+
+<!-- CONTENT -->
+<main class="content" role="main">
+
+  <!-- BASIC -->
+  <section class="tab-panel active" id="panel-basic" role="tabpanel" aria-labelledby="tab-basic">
+    <h2 class="sr-only">Basic Transformer Calculations</h2>
+    <p class="section-desc">Calculate turns ratio, primary &amp; secondary full-load currents, and inrush current estimate from transformer nameplate data.</p>
+    <div class="card">
+      <div class="card-header"><h3>Transformer Parameters</h3></div>
+      <div class="card-body">
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label">Rating</label>
+            <div class="input-wrap"><input type="number" id="b-kva" value="500"><span class="input-unit">kVA</span></div>
+          </div>
+          <div class="field">
+            <label class="field-label">Phases</label>
+            <div class="input-wrap">
+              <select id="b-phases"><option value="3">3-Phase</option><option value="1">1-Phase</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Primary Voltage</label>
+            <div class="input-wrap"><input type="number" id="b-vp" value="11000"><span class="input-unit">V</span></div>
+          </div>
+          <div class="field">
+            <label class="field-label">Secondary Voltage</label>
+            <div class="input-wrap"><input type="number" id="b-vs" value="415"><span class="input-unit">V</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-divider"><span class="line"></span><span class="label">Calculated Results</span><span class="line"></span></div>
+    <div id="basic-results"></div>
+  </section>
+
+  <!-- FAULT -->
+  <section class="tab-panel" id="panel-fault" role="tabpanel" aria-labelledby="tab-fault">
+    <h2 class="sr-only">Transformer Fault Current Analysis</h2>
+    <p class="section-desc">Determine prospective fault currents at the transformer secondary terminals. Select a fault type to compare 3-phase symmetrical, single line-to-ground, line-to-line, and double line-to-ground results.</p>
+    <div class="card">
+      <div class="card-header"><h3>Fault Current Inputs</h3></div>
+      <div class="card-body">
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label">Transformer Rating</label>
+            <div class="input-wrap"><input type="number" id="f-kva" value="500"><span class="input-unit">kVA</span></div>
+          </div>
+          <div class="field">
+            <label class="field-label">Secondary Voltage</label>
+            <div class="input-wrap"><input type="number" id="f-vs" value="415"><span class="input-unit">V</span></div>
+          </div>
+          <div class="field">
+            <label class="field-label">Impedance (%Z)</label>
+            <div class="input-wrap"><input type="number" id="f-z" value="5" step="0.1"><span class="input-unit">%</span></div>
+            <span class="field-hint">Typical 4–6% for distribution transformers</span>
+          </div>
+          <div class="field">
+            <label class="field-label">X/R Ratio</label>
+            <div class="input-wrap"><input type="number" id="f-xr" value="8" step="0.5"></div>
+            <span class="field-hint">Typical 5–15 for distribution</span>
+          </div>
+        </div>
+        <div style="margin-top:18px">
+          <label class="field-label" style="display:block;margin-bottom:10px">Fault Type</label>
+          <div class="seg-control" id="faultTypeSeg">
+            <button class="seg-btn active" data-ft="3ph">3Φ Sym</button>
+            <button class="seg-btn" data-ft="slg">SLG</button>
+            <button class="seg-btn" data-ft="ll">L-L</button>
+            <button class="seg-btn" data-ft="dlg">DLG</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-divider"><span class="line"></span><span class="label">Calculated Results</span><span class="line"></span></div>
+    <div id="fault-results"></div>
+  </section>
+
+  <!-- PROTECTION -->
+  <section class="tab-panel" id="panel-protection" role="tabpanel" aria-labelledby="tab-protection">
+    <h2 class="sr-only">Transformer Protection and Cable Sizing</h2>
+    <p class="section-desc">Size CTs, fuses, and secondary cables based on transformer rating. Includes voltage drop check per cable run length and installation method.</p>
+    <div class="card">
+      <div class="card-header"><h3>Protection &amp; Cable Inputs</h3></div>
+      <div class="card-body">
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label">Transformer Rating</label>
+            <div class="input-wrap"><input type="number" id="p-kva" value="500"><span class="input-unit">kVA</span></div>
+          </div>
+          <div class="field">
+            <label class="field-label">Secondary Voltage</label>
+            <div class="input-wrap"><input type="number" id="p-vs" value="415"><span class="input-unit">V</span></div>
+          </div>
+          <div class="field">
+            <label class="field-label">Cable Length</label>
+            <div class="input-wrap"><input type="number" id="p-len" value="50"><span class="input-unit">m</span></div>
+          </div>
+          <div class="field">
+            <label class="field-label">Cable Size (Cu XLPE)</label>
+            <div class="input-wrap">
+              <select id="p-size">
+                <option value="16">16 mm²</option><option value="25">25 mm²</option><option value="35">35 mm²</option>
+                <option value="50">50 mm²</option><option value="70">70 mm²</option><option value="95" selected>95 mm²</option>
+                <option value="120">120 mm²</option><option value="150">150 mm²</option><option value="185">185 mm²</option>
+                <option value="240">240 mm²</option><option value="300">300 mm²</option><option value="400">400 mm²</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Installation Method</label>
+            <div class="input-wrap">
+              <select id="p-install">
+                <option value="buried">Direct Buried</option>
+                <option value="tray">Cable Tray</option>
+                <option value="conduit">In Conduit</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-divider"><span class="line"></span><span class="label">Calculated Results</span><span class="line"></span></div>
+    <div id="protection-results"></div>
+  </section>
+
+  <!-- LOSSES -->
+  <section class="tab-panel" id="panel-losses" role="tabpanel" aria-labelledby="tab-losses">
+    <h2 class="sr-only">Transformer Losses and Efficiency</h2>
+    <p class="section-desc">Evaluate transformer efficiency, copper and core losses at a given loading, and estimate voltage regulation. The chart shows efficiency across the full loading range.</p>
+    <div class="card">
+      <div class="card-header"><h3>Loss &amp; Efficiency Inputs</h3></div>
+      <div class="card-body">
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label">Transformer Rating</label>
+            <div class="input-wrap"><input type="number" id="l-kva" value="500"><span class="input-unit">kVA</span></div>
+          </div>
+          <div class="field">
+            <label class="field-label">Loading</label>
+            <div class="input-wrap"><input type="number" id="l-load" value="75"><span class="input-unit">%</span></div>
+            <span class="field-hint">Percent of full load</span>
+          </div>
+          <div class="field">
+            <label class="field-label">Copper Loss (Full Load)</label>
+            <div class="input-wrap"><input type="number" id="l-pcu" value="6500"><span class="input-unit">W</span></div>
+            <span class="field-hint">From test certificate or nameplate</span>
+          </div>
+          <div class="field">
+            <label class="field-label">Iron / Core Loss</label>
+            <div class="input-wrap"><input type="number" id="l-pfe" value="1100"><span class="input-unit">W</span></div>
+            <span class="field-hint">No-load core losses</span>
+          </div>
+          <div class="field">
+            <label class="field-label">Primary Voltage</label>
+            <div class="input-wrap"><input type="number" id="l-vp" value="11000"><span class="input-unit">V</span></div>
+          </div>
+          <div class="field">
+            <label class="field-label">Secondary Voltage</label>
+            <div class="input-wrap"><input type="number" id="l-vs" value="415"><span class="input-unit">V</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-divider"><span class="line"></span><span class="label">Calculated Results</span><span class="line"></span></div>
+    <div id="losses-results"></div>
+  </section>
+
+  <!-- PER-UNIT -->
+  <section class="tab-panel" id="panel-perunit" role="tabpanel" aria-labelledby="tab-perunit">
+    <h2 class="sr-only">Per-Unit System Impedance Conversion</h2>
+    <p class="section-desc">Convert transformer impedance to a new per-unit base and calculate prospective fault current and fault MVA on the system base.</p>
+    <div class="card">
+      <div class="card-header"><h3>Per-Unit System Inputs</h3></div>
+      <div class="card-body">
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label">System Base MVA</label>
+            <div class="input-wrap"><input type="number" id="pu-smva" value="100"><span class="input-unit">MVA</span></div>
+          </div>
+          <div class="field">
+            <label class="field-label">System Base kV</label>
+            <div class="input-wrap"><input type="number" id="pu-vkv" value="11"><span class="input-unit">kV</span></div>
+          </div>
+          <div class="field">
+            <label class="field-label">Transformer MVA</label>
+            <div class="input-wrap"><input type="number" id="pu-tmva" value="0.5" step="0.1"><span class="input-unit">MVA</span></div>
+          </div>
+          <div class="field">
+            <label class="field-label">Transformer kV</label>
+            <div class="input-wrap"><input type="number" id="pu-tkv" value="11"><span class="input-unit">kV</span></div>
+          </div>
+          <div class="field">
+            <label class="field-label">Transformer %Z</label>
+            <div class="input-wrap"><input type="number" id="pu-tz" value="5" step="0.1"><span class="input-unit">%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-divider"><span class="line"></span><span class="label">Calculated Results</span><span class="line"></span></div>
+    <div id="perunit-results"></div>
+  </section>
+
+  <!-- EXTRAS -->
+  <section class="tab-panel" id="panel-extras" role="tabpanel" aria-labelledby="tab-extras">
+    <h2 class="sr-only">Additional Transformer Tools</h2>
+    <p class="section-desc">Additional tools: model tap changer voltage output, analyse load sharing between parallel transformers, or calculate K-factor for harmonic-rich loads.</p>
+    <div class="seg-control" id="extrasSeg">
+      <button class="seg-btn active" data-em="tap">Tap Changer</button>
+      <button class="seg-btn" data-em="parallel">Parallel Loading</button>
+      <button class="seg-btn" data-em="kfactor">K-Factor</button>
+    </div>
+
+    <div class="extras-sub" id="extras-tap">
+      <div class="card">
+        <div class="card-header"><h3>Tap Changer Voltage Adjustment</h3></div>
+        <div class="card-body">
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label">Nominal Voltage</label>
+              <div class="input-wrap"><input type="number" id="e-tvs" value="415"><span class="input-unit">V</span></div>
+            </div>
+            <div class="field">
+              <label class="field-label">Tap Step Size</label>
+              <div class="input-wrap"><input type="number" id="e-tstep" value="2.5" step="0.5"><span class="input-unit">%</span></div>
+            </div>
+          </div>
+          <div style="margin-top:18px">
+            <label class="field-label">Tap Position: <span id="tapPosLabel" style="color:var(--amber);font-family:'DM Mono',monospace;font-size:1rem">0</span></label>
+            <input type="range" id="e-tpos" min="-5" max="5" step="1" value="0">
+            <div class="slider-labels"><span>-5</span><span>0 (Nominal)</span><span>+5</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-divider"><span class="line"></span><span class="label">Calculated Results</span><span class="line"></span></div>
+      <div id="tap-results"></div>
+    </div>
+
+    <div class="extras-sub" id="extras-parallel" style="display:none">
+      <div class="card">
+        <div class="card-header"><h3>Parallel Transformer Load Sharing</h3></div>
+        <div class="card-body">
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label">TX1 Rating</label>
+              <div class="input-wrap"><input type="number" id="e-s1" value="500"><span class="input-unit">kVA</span></div>
+            </div>
+            <div class="field">
+              <label class="field-label">TX1 Impedance (%Z)</label>
+              <div class="input-wrap"><input type="number" id="e-z1" value="5" step="0.1"><span class="input-unit">%</span></div>
+            </div>
+            <div class="field">
+              <label class="field-label">TX2 Rating</label>
+              <div class="input-wrap"><input type="number" id="e-s2" value="750"><span class="input-unit">kVA</span></div>
+            </div>
+            <div class="field">
+              <label class="field-label">TX2 Impedance (%Z)</label>
+              <div class="input-wrap"><input type="number" id="e-z2" value="6" step="0.1"><span class="input-unit">%</span></div>
+            </div>
+            <div class="field">
+              <label class="field-label">Total Load</label>
+              <div class="input-wrap"><input type="number" id="e-stot" value="1000"><span class="input-unit">kVA</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-divider"><span class="line"></span><span class="label">Calculated Results</span><span class="line"></span></div>
+      <div id="parallel-results"></div>
+    </div>
+
+    <div class="extras-sub" id="extras-kfactor" style="display:none">
+      <div class="card">
+        <div class="card-header"><h3>K-Factor for Non-Linear Loads</h3></div>
+        <div class="card-body">
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label">Fundamental (h1)</label>
+              <div class="input-wrap"><input type="number" id="e-h1" value="100"><span class="input-unit">%</span></div>
+            </div>
+            <div class="field">
+              <label class="field-label">3rd Harmonic (h3)</label>
+              <div class="input-wrap"><input type="number" id="e-h3" value="33"><span class="input-unit">%</span></div>
+            </div>
+            <div class="field">
+              <label class="field-label">5th Harmonic (h5)</label>
+              <div class="input-wrap"><input type="number" id="e-h5" value="20"><span class="input-unit">%</span></div>
+            </div>
+            <div class="field">
+              <label class="field-label">7th Harmonic (h7)</label>
+              <div class="input-wrap"><input type="number" id="e-h7" value="14"><span class="input-unit">%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-divider"><span class="line"></span><span class="label">Calculated Results</span><span class="line"></span></div>
+      <div id="kfactor-results"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- SEO: Crawlable content for search engines (visually hidden) -->
+<aside class="sr-only" aria-hidden="true">
+  <h2>About This Transformer Fault Current & Protection Calculator</h2>
+  <p>This free online transformer fault current and protection calculator from SparkyCalc is designed for electrical engineers, technicians, and students working with power distribution transformers. It performs essential calculations required during transformer specification, protection coordination, and power system fault analysis.</p>
+
+  <h3>Basic Transformer Calculations</h3>
+  <p>Calculate the turns ratio (N1/N2), primary full-load current, secondary full-load current, and inrush current estimate for both 3-phase and single-phase transformers. Enter the kVA rating, primary voltage, and secondary voltage from the transformer nameplate.</p>
+
+  <h3>Fault Current Analysis</h3>
+  <p>Determine prospective fault currents at the transformer secondary terminals using the transformer impedance percentage (Z%). Supports four fault types: 3-phase symmetrical, single line-to-ground (SLG), line-to-line (L-L), and double line-to-ground (DLG). Also calculates peak asymmetric fault current using the X/R ratio, fault MVA, and let-through energy (I-squared-t) for a 100ms clearing time.</p>
+
+  <h3>Protection and Cable Sizing</h3>
+  <p>Select appropriate CT ratios for protection relays based on 1.2 times full-load current rounded to standard ratios. Size HV and LV fuses. Calculate cable ampacity with derating factors for direct buried, cable tray, and conduit installations. Check voltage drop percentage against the AS/NZS 3008 limit of 5%. Supports copper XLPE cables from 16mm2 to 400mm2.</p>
+
+  <h3>Transformer Losses and Efficiency</h3>
+  <p>Calculate copper losses (I-squared-R) at any loading percentage, total losses including iron/core losses, and transformer efficiency. Determine the loading at which maximum efficiency occurs using the relationship between copper and iron losses. Estimate voltage regulation from the copper loss percentage resistance. Visualise efficiency across the 10% to 120% loading range with an interactive bar chart.</p>
+
+  <h3>Per-Unit System Calculator</h3>
+  <p>Convert transformer impedance from the equipment base to a new system base using the per-unit conversion formula. Calculate base current, base impedance, per-unit fault current, actual fault current in amperes, and fault MVA. Essential for power system studies involving multiple transformers at different voltage levels.</p>
+
+  <h3>Additional Tools</h3>
+  <p>Tap changer calculator: model the output voltage at each tap position for transformers with on-load or off-load tap changers. Parallel transformer load sharing: analyse how load distributes between two transformers operating in parallel based on their kVA ratings and impedance percentages. K-factor calculator: determine the K-factor rating required for transformers supplying non-linear loads with harmonic currents, covering K-4, K-13, and K-20 ratings.</p>
+
+  <h3>Standards and References</h3>
+  <p>Calculations are based on principles from IEC 60076 (Power transformers), AS/NZS 3008 (Electrical installations - Selection of cables), and IEEE C57 (Transformer standards). All results are approximate and should be verified by a qualified electrical engineer for design and compliance purposes.</p>
+</aside>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <p>For reference only — verify results with AS/NZS 3008, IEC 60076 or applicable standards.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+(function() {
+  'use strict';
+  const SQRT3 = Math.sqrt(3);
+  const $ = id => document.getElementById(id);
+  const val = id => parseFloat($(id).value) || 0;
+
+  const fmt = (v, d = 2) => {
+    if (v == null || isNaN(v) || !isFinite(v)) return '—';
+    if (Math.abs(v) >= 1e6) return (v / 1e6).toFixed(d) + 'M';
+    if (Math.abs(v) >= 1e3) return (v / 1e3).toFixed(d) + 'k';
+    return Number(v).toFixed(d);
+  };
+  const fmtFull = (v, d = 2) => (v == null || isNaN(v) || !isFinite(v)) ? '—' : Number(v).toFixed(d);
+
+  function rc(label, value, unit, accent, expr) {
+    const a = accent || 'var(--amber)';
+    return '<div class="result-card" style="border-left-color:' + a + '">' +
+      '<div class="result-top"><span class="result-dot" style="color:' + a + '">●</span>' +
+      '<span class="result-value">' + value + '</span>' +
+      (unit ? '<span class="result-unit">' + unit + '</span>' : '') + '</div>' +
+      '<span class="result-label">' + label + '</span>' +
+      (expr ? '<span class="result-expr">' + expr + '</span>' : '') + '</div>';
+  }
+
+  function sr(symbol, value, expression) {
+    return '<div class="step-row"><div class="step-top">' +
+      '<span class="step-symbol">' + symbol + '</span>' +
+      '<span class="step-value">' + value + '</span></div>' +
+      (expression ? '<span class="step-expr">' + expression + '</span>' : '') + '</div>';
+  }
+
+  function cd(title, body) {
+    return '<div class="card">' +
+      (title ? '<div class="card-header"><h3>' + title + '</h3></div>' : '') +
+      '<div class="card-body">' + body + '</div></div>';
+  }
+
+  function al(type, msg) {
+    return '<div class="alert alert-' + type + '">' + msg + '</div>';
+  }
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      $('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Fault seg
+  let faultType = '3ph';
+  document.querySelectorAll('#faultTypeSeg .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      faultType = btn.dataset.ft;
+      document.querySelectorAll('#faultTypeSeg .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      calcFault();
+    });
+  });
+
+  // Extras seg
+  document.querySelectorAll('#extrasSeg .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#extrasSeg .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.extras-sub').forEach(s => s.style.display = 'none');
+      $('extras-' + btn.dataset.em).style.display = '';
+    });
+  });
+
+  // ═══ BASIC ═══
+  function calcBasic() {
+    const S = val('b-kva'), V1 = val('b-vp'), V2 = val('b-vs'), ph = parseInt($('b-phases').value);
+    if (!S || !V1 || !V2) { $('basic-results').innerHTML = ''; return; }
+    const ratio = V1 / V2;
+    const Ip = ph === 3 ? (S * 1000) / (SQRT3 * V1) : (S * 1000) / V1;
+    const Is = ph === 3 ? (S * 1000) / (SQRT3 * V2) : (S * 1000) / V2;
+    const exP = ph === 3 ? 'S/(√3·V₁) = ' + S + 'k/(√3·' + fmt(V1) + ')' : 'S/V₁';
+    const exS = ph === 3 ? 'S/(√3·V₂) = ' + S + 'k/(√3·' + fmt(V2) + ')' : 'S/V₂';
+    $('basic-results').innerHTML =
+      cd('Results',
+        '<div class="results-grid">' +
+        rc('Turns Ratio', fmt(ratio, 2), '', 'var(--info)', 'N₁/N₂ = ' + V1 + '/' + V2) +
+        rc('Primary Current (I₁)', fmt(Ip, 2), 'A', 'var(--success)', exP) +
+        rc('Secondary Current (I₂)', fmt(Is, 2), 'A', 'var(--amber)', exS) +
+        rc('Inrush Current Estimate', fmt(Is * 10, 0), 'A', 'var(--danger)', '≈ 10 × I_FL = 10 × ' + fmt(Is, 1)) +
+        '</div><div style="margin-top:16px">' +
+        al('info', 'Inrush current is estimated at 10× full-load secondary current. Actual values range 8–12× depending on core design and switching angle.') +
+        '</div>'
+      );
+  }
+  ['b-kva','b-vp','b-vs','b-phases'].forEach(id => $(id).addEventListener('input', calcBasic));
+  calcBasic();
+
+  // ═══ FAULT ═══
+  function calcFault() {
+    const S = val('f-kva'), V2 = val('f-vs'), Z = val('f-z'), XR = val('f-xr');
+    if (!S || !V2 || !Z) { $('fault-results').innerHTML = ''; return; }
+    const Ifl = (S * 1000) / (SQRT3 * V2);
+    const Isc3 = Ifl / (Z / 100);
+    const peak = Isc3 * SQRT3 * (1 + Math.exp(-Math.PI / XR));
+    const mva = S / (Z / 100) / 1000;
+    let mult = 1, lbl = '3-Phase Symmetrical';
+    if (faultType === 'slg') { mult = 1; lbl = 'Single Line-to-Ground'; }
+    else if (faultType === 'll') { mult = SQRT3 / 2; lbl = 'Line-to-Line'; }
+    else if (faultType === 'dlg') { mult = 1.05; lbl = 'Double Line-to-Ground'; }
+    const If = Isc3 * mult, i2t = If * If * 0.1;
+    let extra = '';
+    if (faultType !== '3ph') extra = sr('I_fault(' + faultType.toUpperCase() + ') =', fmt(If, 1) + ' A', '= I_SC(3Φ) × ' + fmtFull(mult, 3) + ' = ' + fmtFull(If, 1) + ' A');
+    $('fault-results').innerHTML =
+      cd('Fault Results',
+        '<div class="results-grid">' +
+        rc('Full-Load Current', fmt(Ifl, 1), 'A', 'var(--info)', 'S / (√3 · V₂)') +
+        rc(lbl, fmt(If, 0), 'A', 'var(--danger)', 'I_FL / (%Z/100) × ' + fmtFull(mult, 2)) +
+        rc('Peak Asymmetric', fmt(peak, 0), 'A', 'var(--warn)', 'I_sym × √3 × (1 + e^(−π/XR))') +
+        rc('Fault MVA', fmt(mva, 1), 'MVA', 'var(--success)', 'kVA / (%Z/100) / 1000') +
+        '</div>'
+      ) +
+      cd('Step-by-Step Working',
+        sr('I_FL =', fmt(Ifl, 2) + ' A', '= (' + S + ' × 1000) / (√3 × ' + V2 + ') = ' + fmtFull(Ifl, 2) + ' A') +
+        sr('I_SC(3Φ) =', fmt(Isc3, 1) + ' A', '= I_FL / (Z%/100) = ' + fmtFull(Ifl, 2) + ' / ' + (Z / 100) + ' = ' + fmtFull(Isc3, 1) + ' A') +
+        extra +
+        sr('I²t =', fmt(i2t, 0) + ' A²s', '= ' + fmt(If, 0) + '² × 0.1s (100ms clearing)')
+      ) +
+      al('warn', 'These are prospective fault currents at transformer secondary terminals. Actual downstream fault current will be lower due to cable and busbar impedance.');
+  }
+  ['f-kva','f-vs','f-z','f-xr'].forEach(id => $(id).addEventListener('input', calcFault));
+  calcFault();
+
+  // ═══ PROTECTION ═══
+  function calcProtection() {
+    const S = val('p-kva'), V2 = val('p-vs'), len = val('p-len'), sz = parseInt($('p-size').value), inst = $('p-install').value;
+    if (!S || !V2) { $('protection-results').innerHTML = ''; return; }
+    const Ifl = (S * 1000) / (SQRT3 * V2);
+    const ctR = [50,75,100,150,200,250,300,400,500,600,750,800,1000,1200,1500,2000,2500,3000];
+    const ctP = ctR.find(r => r >= Ifl * 1.2) || 3000;
+    const fLV = Math.ceil(Ifl * 1.25 / 10) * 10;
+    const IHV = (S * 1000) / (SQRT3 * 11000), fHV = Math.ceil(IHV * 2);
+    const aT = {16:88,25:116,35:143,50:175,70:222,95:269,120:310,150:352,185:402,240:468,300:535,400:621};
+    const dT = {buried:0.85,tray:0.95,conduit:0.80};
+    const raw = aT[sz] || 269, dr = dT[inst] || 0.85, derated = raw * dr;
+    const cables = Math.ceil(Ifl / derated);
+    const mT = {16:2.8,25:1.8,35:1.28,50:0.93,70:0.63,95:0.47,120:0.37,150:0.30,185:0.245,240:0.188,300:0.153,400:0.120};
+    const vd = (mT[sz] || 0.47) * Ifl * len / (1000 * cables);
+    const vP = (vd / V2) * 100;
+    const vC = vP > 5 ? 'var(--danger)' : vP > 3 ? 'var(--warn)' : 'var(--success)';
+    const vM = vP > 5 ? 'Exceeds 5% limit' : vP > 3 ? 'Caution: >3%' : 'Within limits';
+    $('protection-results').innerHTML =
+      cd('CT & Fuse Selection',
+        '<div class="results-grid-3">' +
+        rc('CT Ratio', ctP + '/5', '', 'var(--info)', 'I_FL=' + fmt(Ifl, 1) + 'A → ×1.2 = ' + fmt(Ifl * 1.2, 0) + 'A') +
+        rc('LV Fuse', fLV, 'A', 'var(--warn)', '1.25 × ' + fmt(Ifl, 0) + ' ≈ ' + fLV + 'A') +
+        rc('HV Fuse', fHV, 'A', 'var(--danger)', '2 × I_HV(' + fmt(IHV, 1) + 'A)') +
+        '</div>'
+      ) +
+      cd('Cable Assessment',
+        '<div class="results-grid">' +
+        rc('Derated Ampacity', fmt(derated, 0), 'A/cable', 'var(--success)', raw + 'A × ' + dr + ' derating') +
+        rc('Cables Required', cables, cables > 1 ? 'runs' : 'run', cables > 1 ? 'var(--warn)' : 'var(--success)', fmt(Ifl, 0) + 'A / ' + fmt(derated, 0) + 'A = ' + cables) +
+        rc('Voltage Drop', fmt(vd, 1), 'V', vC, 'mV/A/m × I × L / 1000') +
+        rc('Voltage Drop %', fmt(vP, 2), '%', vC, vM) +
+        '</div>'
+      ) +
+      (vP > 5 ? al('danger', 'Voltage drop exceeds the typical 5% limit. Consider increasing cable size or reducing cable length.') : '');
+  }
+  ['p-kva','p-vs','p-len','p-size','p-install'].forEach(id => $(id).addEventListener('input', calcProtection));
+  calcProtection();
+
+  // ═══ LOSSES ═══
+  function calcLosses() {
+    const S = val('l-kva'), V1 = val('l-vp'), V2 = val('l-vs'), PcuFL = val('l-pcu'), Pfe = val('l-pfe'), ld = val('l-load') / 100;
+    if (!S || !PcuFL || !Pfe || !V1 || !V2) { $('losses-results').innerHTML = ''; return; }
+    const Pcu = PcuFL * ld * ld, tL = Pcu + Pfe, Po = S * ld * 1000;
+    const eff = (Po / (Po + tL)) * 100, meL = Math.sqrt(Pfe / PcuFL) * 100;
+    const pR = PcuFL / (S * 10), Vfl = V2 * (1 - pR / 100 * ld), reg = ((V2 - Vfl) / Vfl) * 100;
+    const pts = [];
+    for (let l = 10; l <= 120; l += 5) {
+      const d = l / 100, cu = PcuFL * d * d, po = S * d * 1000;
+      pts.push({ l: l, e: (po / (po + cu + Pfe)) * 100 });
+    }
+    const mxE = Math.max(...pts.map(p => p.e)), mnE = Math.min(...pts.map(p => p.e)), rng = mxE - mnE || 1;
+    const loading = val('l-load');
+    let bars = '';
+    pts.forEach(p => {
+      const h = ((p.e - mnE) / rng) * 100, act = Math.abs(p.l - loading) < 5;
+      bars += '<div class="chart-bar" title="' + p.l + '%: η=' + p.e.toFixed(2) + '%" style="height:' + h + '%;background:' + (act ? 'var(--amber)' : 'rgba(74,158,255,0.5)') + '"></div>';
+    });
+    $('losses-results').innerHTML =
+      cd('Efficiency & Regulation',
+        '<div class="results-grid-3">' +
+        rc('Efficiency', fmt(eff, 2), '%', eff > 97 ? 'var(--success)' : 'var(--warn)', 'Pout / (Pout + Losses) × 100') +
+        rc('Total Losses', fmt(tL, 0), 'W', 'var(--danger)', 'Cu(' + fmt(Pcu, 0) + 'W) + Fe(' + fmt(Pfe, 0) + 'W)') +
+        rc('Max Eff. at Load', fmt(meL, 1), '%', 'var(--info)', '√(Pfe / Pcu_FL) × 100') +
+        '</div><div class="results-grid" style="margin-top:14px">' +
+        rc('Voltage Regulation', fmt(reg, 2), '%', reg > 5 ? 'var(--danger)' : 'var(--success)', '(Vnl − Vfl) / Vfl × 100') +
+        rc('Output Voltage (loaded)', fmt(Vfl, 1), 'V', 'var(--info)', 'V₂ × (1 − %R × load)') +
+        '</div>'
+      ) +
+      cd('Efficiency vs Loading Curve',
+        '<div class="chart-wrap"><div class="chart-bars">' + bars + '</div>' +
+        '<div class="chart-labels"><span>10%</span><span>Loading →</span><span>120%</span></div></div>'
+      );
+  }
+  ['l-kva','l-vp','l-vs','l-pcu','l-pfe','l-load'].forEach(id => $(id).addEventListener('input', calcLosses));
+  calcLosses();
+
+  // ═══ PER-UNIT ═══
+  function calcPerUnit() {
+    const Sb = val('pu-smva'), Vb = val('pu-vkv'), St = val('pu-tmva'), Vt = val('pu-tkv'), Zt = val('pu-tz');
+    if (!Sb || !Vb || !St || !Vt || !Zt) { $('perunit-results').innerHTML = ''; return; }
+    const Ib = (Sb * 1000) / (SQRT3 * Vb), Zb = (Vb * Vb) / Sb;
+    const Zpu = (Zt / 100) * (Sb / St) * Math.pow(Vt / Vb, 2);
+    const Ipu = 1 / Zpu, Ia = Ipu * Ib, fM = Sb / Zpu;
+    $('perunit-results').innerHTML =
+      cd('Base Values',
+        '<div class="results-grid">' +
+        rc('Base Current', fmt(Ib, 2), 'A', 'var(--info)', 'Sb / (√3 · Vb) = ' + Sb + 'M / (√3 · ' + Vb + 'k)') +
+        rc('Base Impedance', fmt(Zb, 2), 'Ω', 'var(--info)', 'Vb² / Sb = ' + Vb + '² / ' + Sb) +
+        '</div>'
+      ) +
+      cd('Converted Values & Fault Calculation',
+        sr('Z_pu(new) =', fmtFull(Zpu, 4) + ' pu', '= (' + Zt + '/100) × (' + Sb + '/' + St + ') × (' + Vt + '/' + Vb + ')² = ' + fmtFull(Zpu, 4)) +
+        sr('I_sc(pu) =', fmtFull(Ipu, 2) + ' pu', '= 1 / Z_pu = 1 / ' + fmtFull(Zpu, 4) + ' = ' + fmtFull(Ipu, 2)) +
+        sr('I_sc(actual) =', fmt(Ia, 0) + ' A', '= I_sc(pu) × I_base = ' + fmtFull(Ipu, 2) + ' × ' + fmtFull(Ib, 2)) +
+        sr('Fault MVA =', fmt(fM, 1) + ' MVA', '= S_base / Z_pu = ' + Sb + ' / ' + fmtFull(Zpu, 4))
+      ) +
+      al('info', 'Per-unit values are on the new system base. Impedance converted via: Z_pu(new) = Z_pu(old) × (S_new / S_old) × (V_old / V_new)²');
+  }
+  ['pu-smva','pu-vkv','pu-tmva','pu-tkv','pu-tz'].forEach(id => $(id).addEventListener('input', calcPerUnit));
+  calcPerUnit();
+
+  // ═══ TAP ═══
+  function calcTap() {
+    const V = val('e-tvs'), pct = val('e-tstep'), pos = parseInt($('e-tpos').value);
+    $('tapPosLabel').textContent = pos > 0 ? '+' + pos : String(pos);
+    if (!V || !pct) { $('tap-results').innerHTML = ''; return; }
+    const Vo = V * (1 + (pos * pct) / 100);
+    $('tap-results').innerHTML = cd('Output', rc('Output Voltage', fmt(Vo, 1), 'V', 'var(--amber)', V + 'V × (1 + ' + pos + ' × ' + pct + '%) = ' + fmtFull(Vo, 1) + 'V'));
+  }
+  ['e-tvs','e-tstep','e-tpos'].forEach(id => $(id).addEventListener('input', calcTap));
+  calcTap();
+
+  // ═══ PARALLEL ═══
+  function calcParallel() {
+    const S1 = val('e-s1'), S2 = val('e-s2'), Z1 = val('e-z1'), Z2 = val('e-z2'), St = val('e-stot');
+    if (!S1 || !S2 || !Z1 || !Z2 || !St) { $('parallel-results').innerHTML = ''; return; }
+    const l1 = St * (S1 / Z1) / (S1 / Z1 + S2 / Z2), l2 = St - l1;
+    const p1 = (l1 / S1) * 100, p2 = (l2 / S2) * 100;
+    let alerts = '';
+    if (p1 > 100 || p2 > 100) alerts += al('danger', 'One or both transformers are overloaded! Reduce total load or check impedance matching.');
+    if (Math.abs(Z1 - Z2) > 1) alerts += al('warn', 'Impedance mismatch detected. Ideally parallel transformers should have equal %Z for balanced load sharing.');
+    $('parallel-results').innerHTML =
+      cd('Load Distribution',
+        '<div class="results-grid">' +
+        rc('TX1 Load', fmt(l1, 1), 'kVA', p1 > 100 ? 'var(--danger)' : 'var(--success)', fmt(p1, 1) + '% of rated') +
+        rc('TX2 Load', fmt(l2, 1), 'kVA', p2 > 100 ? 'var(--danger)' : 'var(--success)', fmt(p2, 1) + '% of rated') +
+        '</div>'
+      ) + alerts;
+  }
+  ['e-s1','e-s2','e-z1','e-z2','e-stot'].forEach(id => $(id).addEventListener('input', calcParallel));
+  calcParallel();
+
+  // ═══ K-FACTOR ═══
+  function calcKFactor() {
+    const h = [
+      { n: 1, p: val('e-h1') / 100 }, { n: 3, p: val('e-h3') / 100 },
+      { n: 5, p: val('e-h5') / 100 }, { n: 7, p: val('e-h7') / 100 },
+    ].filter(x => !isNaN(x.p));
+    const sI = h.reduce((s, x) => s + x.p * x.p, 0);
+    const sN = h.reduce((s, x) => s + x.n * x.n * x.p * x.p, 0);
+    const K = sN / sI;
+    let aT, aM;
+    if (K <= 4) { aT = 'info'; aM = 'K ≤ 4 — Standard transformer may be adequate. Consider K-4 rated.'; }
+    else if (K <= 13) { aT = 'warn'; aM = 'K = 4–13 — Use a K-13 rated transformer for this harmonic profile.'; }
+    else { aT = 'danger'; aM = 'K > 13 — High harmonic content. Specify a K-20 or higher rated transformer.'; }
+    const ac = K > 13 ? 'var(--danger)' : K > 4 ? 'var(--warn)' : 'var(--success)';
+    $('kfactor-results').innerHTML =
+      cd('K-Factor Result',
+        rc('K-Factor', fmt(K, 2), '', ac, 'Σ(n²·Iₙ²) / Σ(Iₙ²) = ' + fmtFull(sN, 4) + ' / ' + fmtFull(sI, 4)) +
+        '<div style="margin-top:14px">' + al(aT, aM) + '</div>'
+      );
+  }
+  ['e-h1','e-h3','e-h5','e-h7'].forEach(id => $(id).addEventListener('input', calcKFactor));
+  calcKFactor();
+
+})();
+</script>
+</body>
+</html>
